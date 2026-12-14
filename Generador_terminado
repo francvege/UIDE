@@ -1,0 +1,65 @@
+import secrets
+
+# Conjuntos de caracteres disponibles 
+MINUSCULAS = "abcdefghijkmnopqrstuvwxyz"
+MAYUSCULAS = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+DIGITOS = "23456789"
+SIMBOLOS = "!@#$%&*?"
+TODOS = MINUSCULAS + MAYUSCULAS + DIGITOS + SIMBOLOS
+
+#Definir la longitud
+def solicitar_longitud() -> int:
+    
+    while True:
+        entrada = input("¿De cuántos caracteres quieres la contraseña?: ")
+        try:
+            longitud = int(entrada)
+            if longitud <= 0:
+                print("Error: la longitud debe ser mayor que 0.")
+                continue
+            return longitud
+        except ValueError:
+            print("Error: debes ingresar un número entero válido.")
+
+
+def generar_password(longitud: int) -> str:
+    
+    password = ""
+    i = 1
+
+    # Bucle con contador y selección condicional por iteración
+    while i <= longitud:
+        num = secrets.randbelow(7) + 1
+
+        if num == 1:
+            password = password + secrets.choice(MINUSCULAS)
+        elif num == 2:
+            password = password + secrets.choice(MAYUSCULAS)
+        elif num == 3:
+            password = password + secrets.choice(DIGITOS)
+        elif num == 4:
+            password = password + secrets.choice(SIMBOLOS)
+        elif num == 5:
+            password = password + secrets.choice(MINUSCULAS)
+        elif num == 6:
+            password = password + secrets.choice(MAYUSCULAS)
+        else:
+            password = password + secrets.choice(TODOS)
+
+        i = i + 1
+    return password
+  
+
+#Codigo para recomendar una longitud minima para una mayor seguridad
+def main() -> None:
+    longitud = solicitar_longitud()
+    password = generar_password(longitud)
+
+    if longitud < 12:
+        print("Aviso: para mayor seguridad, se recomiendan al menos 12 caracteres.")
+
+    print("Contraseña generada:", password)
+if __name__ == "__main__":
+    main()
+
+    
